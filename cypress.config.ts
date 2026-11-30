@@ -1,11 +1,15 @@
 import { defineConfig } from "cypress";
 
 export default defineConfig({
+  env: {
+    testEmail: process.env.CYPRESS_TEST_EMAIL,
+    testPassword: process.env.CYPRESS_TEST_PASSWORD,
+  },
   e2e: {
-    baseUrl: "http://localhost:3001",
+    baseUrl: "http://localhost:3000",
     testIsolation: false,
     setupNodeEvents(on, config) {
-      // Tidak memerlukan konfigurasi tambahan.
+      return config;
     },
   },
 });
